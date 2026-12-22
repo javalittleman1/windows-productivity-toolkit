@@ -25,52 +25,89 @@ GetPasteProfile(hwnd) {
     }
 }
 
-ExpandText(trigger, value, moveLeft := 0) {
+; Keep clipboard restoration off the hotstring thread so the next expansion
+; can run immediately. Preserve a newer clipboard copied by the user.
+ExpansionClipboardState() {
+    static state := {saved: 0, sequence: 0}
+    return state
+}
+
+SetExpansionClipboard(value, terminal) {
     Critical("On")
-    target := WinExist("A")
-    if !target {
-        Critical("Off")
-        return
-    }
-    profile := GetPasteProfile(target)
-    saved := ClipboardAll()
-    clipboardSequence := 0
     try {
-        KeyWait(SubStr(trigger, StrLen(trigger), 1))
-        Sleep(profile.terminal ? 100 : 50)
-        if !WinActive("ahk_id " target)
-            return
+        state := ExpansionClipboardState()
+        sequence := DllCall("GetClipboardSequenceNumber", "UInt")
+        if (!state.sequence || sequence != state.sequence)
+            state.saved := ClipboardAll()
         A_Clipboard := value
-        clipboardSequence := DllCall("GetClipboardSequenceNumber", "UInt")
-        if !ClipWait(1)
-            return
-        if !WinActive("ahk_id " target)
-            return
-        SetKeyDelay(profile.terminal ? 35 : 15, profile.terminal ? 15 : 10)
-        SendEvent("{Backspace " StrLen(trigger) "}")
-        if profile.terminal {
-            ; Remote shells may process backspaces after the local window does.
-            Sleep(350)
-            if !WinActive("ahk_id " target)
-                return
-            SendEvent(profile.keys)
-            Sleep(1000)
-        } else {
-            if !WinActive("ahk_id " target)
-                return
-            SendInput(profile.keys)
-            Sleep(200)
-        }
-        if (moveLeft && WinActive("ahk_id " target))
-            SendInput("{Left " moveLeft "}")
-        Sleep(80)
+        state.sequence := DllCall("GetClipboardSequenceNumber", "UInt")
+        SetTimer(RestoreExpansionClipboard, terminal ? -1800 : -500)
     } finally {
-        ; Leave a clipboard change made by the user or another app intact.
-        if (clipboardSequence && DllCall("GetClipboardSequenceNumber", "UInt") = clipboardSequence)
-            A_Clipboard := saved
         Critical("Off")
     }
 }
+
+RestoreExpansionClipboard(*) {
+    Critical("On")
+    try {
+        state := ExpansionClipboardState()
+        if (state.sequence && DllCall("GetClipboardSequenceNumber", "UInt") = state.sequence)
+            A_Clipboard := state.saved
+        state.saved := 0
+        state.sequence := 0
+    } finally {
+        Critical("Off")
+    }
+}
+
+TerminalExpansionGeneration(advance := false) {
+    static generation := 0
+    if advance
+        generation += 1
+    return generation
+}
+
+IsPasteTerminalActive() {
+    hwnd := WinExist("A")
+    return hwnd && GetPasteProfile(hwnd).terminal
+}
+
+ExpandText(trigger, value, moveLeft := 0) {
+    target := WinExist("A")
+    if !target
+        return
+    profile := GetPasteProfile(target)
+    generation := TerminalExpansionGeneration()
+    KeyWait(SubStr(trigger, StrLen(trigger), 1))
+    Sleep(profile.terminal ? 100 : 50)
+    if (!WinActive("ahk_id " target) || (profile.terminal && generation != TerminalExpansionGeneration()))
+        return
+    SetKeyDelay(profile.terminal ? 35 : 15, profile.terminal ? 15 : 10)
+    SendEvent("{Backspace " StrLen(trigger) "}")
+    if profile.terminal
+        Sleep(250)
+    if (!WinActive("ahk_id " target) || (profile.terminal && generation != TerminalExpansionGeneration()))
+        return
+    SetExpansionClipboard(value, profile.terminal)
+    if !ClipWait(1)
+        return
+    if profile.terminal
+        SendEvent(profile.keys)
+    else
+        SendInput(profile.keys)
+    if moveLeft {
+        Sleep(profile.terminal ? 100 : 80)
+        if WinActive("ahk_id " target)
+            SendInput("{Left " moveLeft "}")
+    }
+}
+
+OnExit(RestoreExpansionClipboard)
+
+; Let Ctrl+C reach the terminal and cancel any expansion still waiting to paste.
+#HotIf ModuleEnabled("TextExpander") && IsPasteTerminalActive()
+~^c::TerminalExpansionGeneration(true)
+#HotIf
 
 #HotIf ModuleEnabled("TextExpander")
 :*B0:;date::{

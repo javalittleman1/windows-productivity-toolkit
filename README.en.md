@@ -100,7 +100,7 @@ git tag v0.1.0
 git push origin v0.1.0
 ```
 
-Push the tag to each remote separately. GitLab needs a runner that can use container images. The ZIP contains the scripts, modules, and documentation and requires AutoHotkey v2.
+Push the tag to GitLab and let the mirror sync GitHub. GitLab jobs require a runner tagged `gitlab-runner-93` that can use the configured container images. The ZIP contains the scripts, modules, and documentation and requires AutoHotkey v2.
 
 ## Notes
 

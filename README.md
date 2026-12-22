@@ -100,7 +100,7 @@ git tag v0.1.0
 git push origin v0.1.0
 ```
 
-GitHub 和 GitLab 各自需要收到标签。GitLab 需要可运行容器镜像的 Runner。ZIP 内包含脚本、模块和文档，运行时需要 AutoHotkey v2。
+将标签推送到 GitLab，GitHub 由镜像同步。GitLab 作业要求 Runner 带有 `gitlab-runner-93` 标签，并能运行配置中的容器镜像。ZIP 内包含脚本、模块和文档，运行时需要 AutoHotkey v2。
 
 ## 注意事项
 

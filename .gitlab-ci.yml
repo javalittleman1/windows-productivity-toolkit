@@ -3,6 +3,10 @@ stages:
   - package
   - release
 
+default:
+  tags:
+    - gitlab-runner-93
+
 check:
   stage: check
   image: python:3.12

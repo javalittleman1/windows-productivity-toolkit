@@ -1,5 +1,7 @@
 # Windows Productivity Toolkit
 
+<img src="assets/toolkit.png" width="64" alt="人物敲键盘的工具箱图标">
+
 [简体中文](README.md) | [English](README.en.md)
 
 一个基于 AutoHotkey v2 的轻量 Windows 生产力工具箱。
@@ -44,6 +46,14 @@ MobaXterm.exe=shift-insert
 ### 模块管理
 
 ![简体中文模块管理界面](docs/images/modules-zh.jpg)
+
+### 文本展开提示
+
+![输入缩写时显示的浮动提示](docs/images/expansion-hint-zh.jpg)
+
+### 文本展开速查
+
+![中文文本展开速查界面](docs/images/expansion-guide-zh.jpg)
 
 ## 快捷键
 

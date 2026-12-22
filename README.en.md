@@ -1,5 +1,7 @@
 # Windows Productivity Toolkit
 
+<img src="assets/toolkit.png" width="64" alt="Toolkit icon showing a person typing">
+
 [简体中文](README.md) | [English](README.en.md)
 
 A lightweight Windows productivity toolkit built with AutoHotkey v2.
@@ -44,6 +46,14 @@ The interface follows the Windows system language by default. Select Simplified 
 ### Module management
 
 ![English module management](docs/images/modules-en.jpg)
+
+### Floating text hints
+
+![Floating hints while typing a trigger](docs/images/expansion-hint-en.jpg)
+
+### Text expansion guide
+
+![English text expansion guide](docs/images/expansion-guide-en.jpg)
 
 ## Shortcuts
 

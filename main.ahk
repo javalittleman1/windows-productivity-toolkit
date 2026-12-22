@@ -15,6 +15,7 @@
 #Include modules\SelectionOpener.ahk
 #Include modules\ExplorerQuickSwitch.ahk
 
+TraySetIcon(A_ScriptDir "\assets\toolkit.ico")
 A_TrayMenu.Delete()
 A_TrayMenu.Add(T("生产力工具箱", "Productivity Toolkit"), (*) => ShowAbout())
 A_TrayMenu.Add(T("模块管理", "Module management"), ShowModuleManager)

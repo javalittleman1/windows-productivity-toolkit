@@ -1,10 +1,16 @@
 """Check required project files and README image links."""
 
 import re
+import struct
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
 main = (root / "main.ahk").read_text(encoding="utf-8-sig")
+icon = (root / "assets" / "toolkit.ico").read_bytes()
+if len(icon) < 6 or struct.unpack_from("<HH", icon) != (0, 1):
+    raise SystemExit("Invalid toolkit icon.")
+if not (root / "assets" / "toolkit.png").is_file() or "assets\\toolkit.ico" not in main:
+    raise SystemExit("Missing toolkit icon assets or tray setup.")
 for include in re.findall(r"^#Include\s+(.+)$", main, re.MULTILINE):
     path = root / include.strip().replace("\\", "/")
     if not path.is_file():

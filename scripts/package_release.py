@@ -25,7 +25,7 @@ def main():
     archive = output / "windows-productivity-toolkit.zip"
     git("archive", "--format=zip", "--prefix=Windows-Productivity-Toolkit/",
         f"--output={archive}", args.tag, "main.ahk", "modules", "README.md",
-        "README.en.md", "docs")
+        "README.en.md", "docs", "assets")
 
     curated = root / "docs" / "releases" / f"{args.tag}.md"
     if curated.is_file():

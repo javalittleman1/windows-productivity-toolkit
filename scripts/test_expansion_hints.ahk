@@ -5,6 +5,9 @@ try {
     TestExpansionCatalog()
     TestExpansionGuideFilter()
     InputHook("V L40")
+    TraySetIcon(A_ScriptDir "\..\assets\toolkit.ico")
+    if !FileExist(A_IconFile)
+        throw Error("Tray icon could not be loaded")
     FileAppend("Expansion catalog and guide tests passed.`n", "*")
 } catch as err {
     FileAppend("Expansion test failed: " err.Message "`n" err.Stack "`n", "**")

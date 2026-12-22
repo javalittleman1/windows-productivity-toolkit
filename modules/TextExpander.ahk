@@ -73,12 +73,14 @@ ExpandText(trigger, value, moveLeft := 0) {
         return
     profile := GetPasteProfile(target)
     generation := TerminalExpansionGeneration()
-    KeyWait(SubStr(trigger, StrLen(trigger), 1))
+    if (trigger != "")
+        KeyWait(trigger = ";" ? "vkBA" : SubStr(trigger, StrLen(trigger), 1))
     Sleep(profile.terminal ? 100 : 50)
     if (!WinActive("ahk_id " target) || (profile.terminal && generation != TerminalExpansionGeneration()))
         return
     SetKeyDelay(profile.terminal ? 35 : 15, profile.terminal ? 15 : 10)
-    SendEvent("{Backspace " StrLen(trigger) "}")
+    if (trigger != "")
+        SendEvent("{Backspace " StrLen(trigger) "}")
     if profile.terminal
         Sleep(250)
     if (!WinActive("ahk_id " target) || (profile.terminal && generation != TerminalExpansionGeneration()))
@@ -99,6 +101,32 @@ ExpandText(trigger, value, moveLeft := 0) {
 
 OnExit(RestoreExpansionClipboard)
 
+; Shared by hotstrings and the search guide. Dynamic entries are evaluated on use.
+ExpansionCatalog() {
+    static entries := Map(
+        ";date", {render: () => FormatTime(, "yyyy-MM-dd"), left: 0},
+        ";time", {render: () => FormatTime(, "HH:mm:ss"), left: 0},
+        ";dt", {render: () => FormatTime(, "yyyy-MM-dd HH:mm:ss"), left: 0},
+        ";sout", {render: () => "System.out.println();", left: 2},
+        ";loginfo", {render: () => 'log.info("");', left: 3},
+        ";dockerps", {render: () => "docker ps", left: 0},
+        ";dockerall", {render: () => "docker ps -a", left: 0},
+        ";gitstatus", {render: () => "git status", left: 0},
+        ";mvnskip", {render: () => "mvn clean package -DskipTests", left: 0},
+        ";springport", {render: () => "server.port=8080", left: 0},
+        ";mdcode", {render: () => Chr(96) Chr(96) Chr(96) Chr(96) Chr(96) Chr(96), left: 3},
+        ";mddate", {render: () => "## " FormatTime(, "yyyy-MM-dd"), left: 0}
+    )
+    return entries
+}
+
+ExpandCatalogText(trigger) {
+    StopExpansionHint()
+    entry := ExpansionCatalog()[trigger]
+    render := entry.render
+    ExpandText(trigger, render.Call(), entry.left)
+}
+
 ; Ctrl+C can start a new terminal prompt without clearing the hotstring buffer.
 ; Pass it through while resetting recognition and canceling pending expansion.
 #HotIf ModuleEnabled("TextExpander")
@@ -110,51 +138,51 @@ OnExit(RestoreExpansionClipboard)
 
 #HotIf ModuleEnabled("TextExpander")
 :*?B0:;date::{
-    ExpandText(";date", FormatTime(, "yyyy-MM-dd"))
+    ExpandCatalogText(";date")
 }
 
 :*?B0:;time::{
-    ExpandText(";time", FormatTime(, "HH:mm:ss"))
+    ExpandCatalogText(";time")
 }
 
 :*?B0:;dt::{
-    ExpandText(";dt", FormatTime(, "yyyy-MM-dd HH:mm:ss"))
+    ExpandCatalogText(";dt")
 }
 
 :*?B0:;sout::{
-    ExpandText(";sout", "System.out.println();", 2)
+    ExpandCatalogText(";sout")
 }
 
 :*?B0:;loginfo::{
-    ExpandText(";loginfo", 'log.info("");', 3)
+    ExpandCatalogText(";loginfo")
 }
 
 :*?B0:;dockerps::{
-    ExpandText(";dockerps", "docker ps")
+    ExpandCatalogText(";dockerps")
 }
 
 :*?B0:;dockerall::{
-    ExpandText(";dockerall", "docker ps -a")
+    ExpandCatalogText(";dockerall")
 }
 
 :*?B0:;gitstatus::{
-    ExpandText(";gitstatus", "git status")
+    ExpandCatalogText(";gitstatus")
 }
 
 :*?B0:;mvnskip::{
-    ExpandText(";mvnskip", "mvn clean package -DskipTests")
+    ExpandCatalogText(";mvnskip")
 }
 
 :*?B0:;springport::{
-    ExpandText(";springport", "server.port=8080")
+    ExpandCatalogText(";springport")
 }
 
 :*?B0:;mdcode::{
-    fence := Chr(96) . Chr(96) . Chr(96)
-    ExpandText(";mdcode", fence . fence, 3)
+    ExpandCatalogText(";mdcode")
 }
 
 :*?B0:;mddate::{
-    ExpandText(";mddate", "## " FormatTime(, "yyyy-MM-dd"))
+    ExpandCatalogText(";mddate")
 }
+
 #HotIf

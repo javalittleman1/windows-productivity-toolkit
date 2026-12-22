@@ -10,6 +10,7 @@
 #Include modules\WindowManager.ahk
 #Include modules\TerminalLauncher.ahk
 #Include modules\TextExpander.ahk
+#Include modules\ExpansionHints.ahk
 #Include modules\PathHelper.ahk
 #Include modules\SelectionOpener.ahk
 #Include modules\ExplorerQuickSwitch.ahk
@@ -17,6 +18,10 @@
 A_TrayMenu.Delete()
 A_TrayMenu.Add(T("生产力工具箱", "Productivity Toolkit"), (*) => ShowAbout())
 A_TrayMenu.Add(T("模块管理", "Module management"), ShowModuleManager)
+hintMenuLabel := ExpansionHintMenuLabel()
+A_TrayMenu.Add(hintMenuLabel, ToggleExpansionHints)
+if ModuleEnabled("ExpansionHints")
+    A_TrayMenu.Check(hintMenuLabel)
 A_TrayMenu.Add()
 A_TrayMenu.Add(T("重新加载", "Reload"), (*) => Reload())
 A_TrayMenu.Add(T("退出", "Exit"), (*) => ExitApp())
@@ -30,12 +35,14 @@ ShowAbout() {
         . "Ctrl + Alt + O/L   打开选中项目/所在目录（最多 10 项）`n"
         . "Ctrl + G   快速切换目录`n"
         . "`n文本展开：输入分号和缩写，例如 " Chr(59) "date"
+        . "`nCtrl + Alt + Space   搜索文本展开"
     english := "Ctrl + Alt + Shift + A   Toggle always on top`n"
         . "Ctrl + Alt + T   Open PowerShell in Explorer directory`n"
         . "Ctrl + Alt + C/F/P   Copy path/name/parent directory`n"
         . "Ctrl + Alt + O/L   Open selection/parent directory (up to 10)`n"
         . "Ctrl + G   Switch file dialog directory`n"
         . "`nText expansion example: " Chr(59) "date"
+        . "`nCtrl + Alt + Space   Search text expansions"
     MsgBox("Windows Productivity Toolkit`nAutoHotkey v2`n`n" . T(chinese, english),
         T("生产力工具箱", "Productivity Toolkit"))
 }

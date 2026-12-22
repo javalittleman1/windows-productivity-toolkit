@@ -20,4 +20,11 @@ if not hotstrings or any("?" not in options for options in hotstrings):
     raise SystemExit("Text expansion triggers must allow recognition after a terminal prompt.")
 if 'Hotstring("Reset")' not in expander:
     raise SystemExit("Missing hotstring reset after Ctrl+C.")
-print("Project files, README images, and hotstring settings are present.")
+catalog = set(re.findall(r'";([a-z]+)", \{render:', expander))
+triggers = set(re.findall(r"^:[^:]+:;([a-z]+)::", expander, re.MULTILINE))
+calls = set(re.findall(r'ExpandCatalogText\(";([a-z]+)"\)', expander))
+if not catalog or catalog != triggers or triggers != calls:
+    raise SystemExit("Expansion catalog and hotstring declarations must match.")
+if "modules\\ExpansionHints.ahk" not in main:
+    raise SystemExit("Missing expansion hints module.")
+print("Project files, README images, and expansion settings are valid.")

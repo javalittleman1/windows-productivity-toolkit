@@ -64,6 +64,10 @@ Everything integration sends its Copy Full Path shortcut `Ctrl + Shift + C` and 
 
 ## Text expansion
 
+Typing a semicolon shows floating hints. Continue typing to filter triggers and preview their expansions. Use the arrow keys to select, Enter to insert, and Esc to dismiss. Press `Ctrl + Alt + Space` to open the searchable guide and insert into the previously active window. Automatic hints are disabled in recognized terminals. The guide remains available there.
+
+Toggle Enable text expansion hints immediately from the tray menu, or disable it in Module management. Text expansion continues to work when hints are off. To add an expansion, update `ExpansionCatalog` and the hotstring declarations in `TextExpander.ahk`.
+
 | Trigger | Expansion |
 |---|---|
 | `;date` | Current date |

@@ -1,1 +1,3 @@
 modules.ini
+dist/
+__pycache__/

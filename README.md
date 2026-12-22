@@ -89,6 +89,19 @@ Everything 集成通过发送其“复制完整路径”快捷键 `Ctrl + Shift 
 - `modules/ExplorerQuickSwitch.ahk`：每 300 毫秒检查活动资源管理器，记录有效目录，供文件选择对话框快速跳转使用
 - `modules/SelectionOpener.ahk`：获取 Everything 选中路径并打开选中项目或父目录
 
+## 发布
+
+GitHub Actions 和 GitLab CI 都会在推送 `vX.Y.Z` 标签时检查项目、打包 ZIP 并创建 Release。发布说明优先读取 `docs/releases/vX.Y.Z.md`，没有对应文件时使用上个版本以来的提交记录。
+
+在目标仓库提交代码后创建并推送标签，例如
+
+```powershell
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+GitHub 和 GitLab 各自需要收到标签。GitLab 需要可运行容器镜像的 Runner。ZIP 内包含脚本、模块和文档，运行时需要 AutoHotkey v2。
+
 ## 注意事项
 
 1. 窗口置顶使用 `Ctrl + Alt + Shift + A`，以避开 Windows 11 的 `Win + A` 快速设置快捷键。

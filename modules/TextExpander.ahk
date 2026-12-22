@@ -67,11 +67,6 @@ TerminalExpansionGeneration(advance := false) {
     return generation
 }
 
-IsPasteTerminalActive() {
-    hwnd := WinExist("A")
-    return hwnd && GetPasteProfile(hwnd).terminal
-}
-
 ExpandText(trigger, value, moveLeft := 0) {
     target := WinExist("A")
     if !target
@@ -104,58 +99,62 @@ ExpandText(trigger, value, moveLeft := 0) {
 
 OnExit(RestoreExpansionClipboard)
 
-; Let Ctrl+C reach the terminal and cancel any expansion still waiting to paste.
-#HotIf ModuleEnabled("TextExpander") && IsPasteTerminalActive()
-~^c::TerminalExpansionGeneration(true)
+; Ctrl+C can start a new terminal prompt without clearing the hotstring buffer.
+; Pass it through while resetting recognition and canceling pending expansion.
+#HotIf ModuleEnabled("TextExpander")
+~^c:: {
+    Hotstring("Reset")
+    TerminalExpansionGeneration(true)
+}
 #HotIf
 
 #HotIf ModuleEnabled("TextExpander")
-:*B0:;date::{
+:*?B0:;date::{
     ExpandText(";date", FormatTime(, "yyyy-MM-dd"))
 }
 
-:*B0:;time::{
+:*?B0:;time::{
     ExpandText(";time", FormatTime(, "HH:mm:ss"))
 }
 
-:*B0:;dt::{
+:*?B0:;dt::{
     ExpandText(";dt", FormatTime(, "yyyy-MM-dd HH:mm:ss"))
 }
 
-:*B0:;sout::{
+:*?B0:;sout::{
     ExpandText(";sout", "System.out.println();", 2)
 }
 
-:*B0:;loginfo::{
+:*?B0:;loginfo::{
     ExpandText(";loginfo", 'log.info("");', 3)
 }
 
-:*B0:;dockerps::{
+:*?B0:;dockerps::{
     ExpandText(";dockerps", "docker ps")
 }
 
-:*B0:;dockerall::{
+:*?B0:;dockerall::{
     ExpandText(";dockerall", "docker ps -a")
 }
 
-:*B0:;gitstatus::{
+:*?B0:;gitstatus::{
     ExpandText(";gitstatus", "git status")
 }
 
-:*B0:;mvnskip::{
+:*?B0:;mvnskip::{
     ExpandText(";mvnskip", "mvn clean package -DskipTests")
 }
 
-:*B0:;springport::{
+:*?B0:;springport::{
     ExpandText(";springport", "server.port=8080")
 }
 
-:*B0:;mdcode::{
+:*?B0:;mdcode::{
     fence := Chr(96) . Chr(96) . Chr(96)
     ExpandText(";mdcode", fence . fence, 3)
 }
 
-:*B0:;mddate::{
+:*?B0:;mddate::{
     ExpandText(";mddate", "## " FormatTime(, "yyyy-MM-dd"))
 }
 #HotIf

@@ -1,0 +1,44 @@
+stages:
+  - check
+  - package
+  - release
+
+check:
+  stage: check
+  image: python:3.12
+  script:
+    - python3 scripts/check_project.py
+
+package:
+  stage: package
+  image: python:3.12
+  variables:
+    GIT_DEPTH: "0"
+  rules:
+    - if: '$CI_COMMIT_TAG =~ /^v[0-9]+\.[0-9]+\.[0-9]+/'
+  script:
+    - python3 scripts/package_release.py --tag "$CI_COMMIT_TAG"
+  artifacts:
+    expire_in: never
+    paths:
+      - dist/windows-productivity-toolkit.zip
+      - dist/RELEASE_NOTES.md
+
+release:
+  stage: release
+  image: registry.gitlab.com/gitlab-org/cli:latest
+  needs:
+    - job: package
+      artifacts: true
+  rules:
+    - if: '$CI_COMMIT_TAG =~ /^v[0-9]+\.[0-9]+\.[0-9]+/'
+  script:
+    - echo "Publishing $CI_COMMIT_TAG"
+  release:
+    tag_name: '$CI_COMMIT_TAG'
+    name: 'Windows Productivity Toolkit $CI_COMMIT_TAG'
+    description: './dist/RELEASE_NOTES.md'
+    assets:
+      links:
+        - name: windows-productivity-toolkit.zip
+          url: '${CI_PROJECT_URL}/-/jobs/artifacts/${CI_COMMIT_TAG}/raw/dist/windows-productivity-toolkit.zip?job=package'

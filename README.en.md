@@ -89,6 +89,19 @@ Everything integration sends its Copy Full Path shortcut `Ctrl + Shift + C` and 
 - `modules/ExplorerQuickSwitch.ahk` — records the active Explorer directory every 300 ms for dialog navigation
 - `modules/SelectionOpener.ahk` — retrieves Everything selections and opens selected items or their parent directories
 
+## Releases
+
+GitHub Actions and GitLab CI check the project, package a ZIP, and create a release when a `vX.Y.Z` tag is pushed. Release notes come from `docs/releases/vX.Y.Z.md` when present, or from commits since the previous version.
+
+After committing to the target repository, create and push a tag, for example
+
+```powershell
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+Push the tag to each remote separately. GitLab needs a runner that can use container images. The ZIP contains the scripts, modules, and documentation and requires AutoHotkey v2.
+
 ## Notes
 
 - The always-on-top shortcut avoids the Windows 11 `Win + A` Quick Settings shortcut.

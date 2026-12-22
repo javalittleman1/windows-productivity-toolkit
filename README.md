@@ -44,11 +44,11 @@ Everything 集成通过发送其“复制完整路径”快捷键 `Ctrl + Shift 
 | `;sout` | `System.out.println();` |
 | `;loginfo` | `log.info("");` |
 | `;dockerps` | `docker ps` |
-| `;dockerpsa` | `docker ps -a` |
+| `;dockerall` | `docker ps -a` |
 | `;gitstatus` | `git status` |
 | `;mvnskip` | `mvn clean package -DskipTests` |
 | `;springport` | `server.port=8080` |
-| `;mdcode` | Markdown 代码围栏 |
+| `;mdcode` | 一对 Markdown 代码围栏，光标移到两者之间 |
 | `;mddate` | Markdown 日期标题 |
 
 ## 模块结构

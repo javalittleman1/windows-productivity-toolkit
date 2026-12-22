@@ -44,11 +44,11 @@ Everything integration sends its Copy Full Path shortcut `Ctrl + Shift + C` and 
 | `;sout` | `System.out.println();` |
 | `;loginfo` | `log.info("");` |
 | `;dockerps` | `docker ps` |
-| `;dockerpsa` | `docker ps -a` |
+| `;dockerall` | `docker ps -a` |
 | `;gitstatus` | `git status` |
 | `;mvnskip` | `mvn clean package -DskipTests` |
 | `;springport` | `server.port=8080` |
-| `;mdcode` | Markdown code fence |
+| `;mdcode` | Paired Markdown fences with the cursor between them |
 | `;mddate` | Markdown date heading |
 
 ## Modules

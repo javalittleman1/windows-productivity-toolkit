@@ -9,6 +9,7 @@
 #Include modules\TerminalLauncher.ahk
 #Include modules\TextExpander.ahk
 #Include modules\PathHelper.ahk
+#Include modules\SelectionOpener.ahk
 #Include modules\ExplorerQuickSwitch.ahk
 
 A_TrayMenu.Delete()
@@ -23,11 +24,13 @@ ShowAbout() {
     MsgBox(
         "Windows Productivity Toolkit`n`n"
         "AutoHotkey v2`n`n"
-        "Win + A          窗口置顶/取消置顶`n"
+        "Ctrl + Alt + Shift + A   窗口置顶/取消置顶`n"
         "Ctrl + Alt + T   当前目录打开 PowerShell`n"
         "Ctrl + Alt + C   复制完整路径`n"
         "Ctrl + Alt + F   复制文件名`n"
         "Ctrl + Alt + P   复制所在目录`n"
+        "Ctrl + Alt + O   打开选中项目（最多 10 项）`n"
+        "Ctrl + Alt + L   打开所在目录（最多 10 项）`n"
 		"Ctrl + G		  快速切换目录`n"
         "`n文本展开：;date、;time、;dt、;sout 等",
         "生产力工具箱"

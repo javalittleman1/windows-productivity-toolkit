@@ -1,7 +1,7 @@
 ﻿; WindowManager.ahk
-; Win + A toggles always-on-top for the active window.
+; Ctrl + Alt + Shift + A toggles always-on-top for the active window.
 
-#a:: {
+^!+a:: {
     hwnd := WinGetID("A")
     if !hwnd
         return

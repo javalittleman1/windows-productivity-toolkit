@@ -20,7 +20,7 @@ GetExplorerSelectedItems() {
 }
 
 GetPathInfo() {
-    items := GetExplorerSelectedItems()
+    items := GetActiveSelectedPaths()
 
     if (items.Length = 0) {
         path := GetExplorerPath()

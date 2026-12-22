@@ -34,16 +34,16 @@ GetExplorerPath() {
 
 CopyToClipboard(value) {
     if (value = "") {
-        ToolTip("没有可复制的内容")
+        ToolTip(T("没有可复制的内容", "Nothing to copy"))
         SetTimer(() => ToolTip(), -1500)
         return
     }
 
     A_Clipboard := value
     if ClipWait(1)
-        ToolTip("已复制到剪贴板")
+        ToolTip(T("已复制到剪贴板", "Copied to clipboard"))
     else
-        ToolTip("复制失败")
+        ToolTip(T("复制失败", "Copy failed"))
 
     SetTimer(() => ToolTip(), -1500)
 }

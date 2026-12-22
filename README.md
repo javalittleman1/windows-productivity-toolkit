@@ -1,6 +1,6 @@
 # Windows Productivity Toolkit
 
-[English README](README.en.md)
+[简体中文](README.md) | [English](README.en.md)
 
 一个基于 AutoHotkey v2 的轻量 Windows 生产力工具箱。
 
@@ -16,6 +16,34 @@
 ```powershell
 & "C:\Program Files\AutoHotkey\v2\AutoHotkey64.exe" ".\main.ahk"
 ```
+
+## 模块管理
+
+右键点击托盘图标，选择「模块管理」，勾选或取消勾选功能，点击「保存并重载」生效。设置保存在脚本目录的 `modules.ini`，默认启用全部功能。公共辅助方法始终加载。
+
+文本展开会按活动窗口的进程选择粘贴方式。Xshell、Git Bash 的 mintty 和 PuTTY 使用 `Shift + Insert`，Windows Terminal 和 SecureCRT 使用 `Ctrl + Shift + V`，其他应用默认使用 `Ctrl + V`。终端模式会为退格和粘贴留出额外等待时间。
+
+如终端快捷键经过自定义，可在本地 `modules.ini` 中覆盖，例如
+
+```ini
+[TerminalPaste]
+mintty.exe=shift-insert
+MobaXterm.exe=shift-insert
+```
+
+支持 `shift-insert`、`ctrl-shift-v`、`ctrl-v`。修改后重载脚本。VS Code 等集成终端与编辑器共用进程，按进程覆盖会影响整个应用。Windows Terminal 的快捷键也可在其设置中修改。
+
+界面默认跟随 Windows 系统语言。可在模块管理中选择简体中文或 English，保存并重载后生效。
+
+## 界面截图
+
+### 工具介绍
+
+![中文工具介绍](docs/images/about-zh.jpg)
+
+### 模块管理
+
+![简体中文模块管理界面](docs/images/modules-zh.jpg)
 
 ## 快捷键
 

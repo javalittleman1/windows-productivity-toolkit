@@ -44,11 +44,11 @@ ShowSelectionTip(message) {
 OpenSelectedPaths(openParents := false) {
     paths := GetActiveSelectedPaths()
     if (paths.Length = 0) {
-        ShowSelectionTip("请先在资源管理器或 Everything 结果列表中选中项目")
+        ShowSelectionTip(T("请先在资源管理器或 Everything 结果列表中选中项目", "Select items in Explorer or Everything first"))
         return
     }
     if (paths.Length > 10) {
-        ShowSelectionTip("选中项目超过 10 个，已取消操作")
+        ShowSelectionTip(T("选中项目超过 10 个，已取消操作", "More than 10 items selected. Operation canceled"))
         return
     }
 
@@ -56,7 +56,7 @@ OpenSelectedPaths(openParents := false) {
     targets.CaseSense := false
     for path in paths {
         if !FileExist(path) {
-            ShowSelectionTip("项目不存在，已取消操作")
+            ShowSelectionTip(T("项目不存在，已取消操作", "An item is missing. Operation canceled"))
             return
         }
         if openParents {
@@ -79,8 +79,10 @@ OpenSelectedPaths(openParents := false) {
         }
     }
     if failures
-        ShowSelectionTip("有 " failures " 个项目打开失败")
+        ShowSelectionTip(T("打开失败数量：", "Items failed to open: ") failures)
 }
 
+#HotIf ModuleEnabled("SelectionOpener")
 ^!o::OpenSelectedPaths()
 ^!l::OpenSelectedPaths(true)
+#HotIf

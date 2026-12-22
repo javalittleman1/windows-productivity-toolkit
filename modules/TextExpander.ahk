@@ -1,32 +1,78 @@
 ﻿; TextExpander.ahk
 ; Type the trigger text to expand it. Triggers begin with semicolon.
 
-; Paste Unicode text through the clipboard to avoid character-by-character
-; injection into editors and input methods.
-ExpandText(trigger, value, moveLeft := 0, erase := true) {
+; Return the paste shortcut for the foreground executable.
+; Optional overrides live in the [TerminalPaste] section of modules.ini.
+GetPasteProfile(hwnd) {
+    try
+        process := StrLower(WinGetProcessName("ahk_id " hwnd))
+    catch
+        return {keys: "^v", terminal: false}
+
+    defaults := Map(
+        "xshell.exe", "shift-insert",
+        "mintty.exe", "shift-insert",
+        "putty.exe", "shift-insert",
+        "windowsterminal.exe", "ctrl-shift-v",
+        "securecrt.exe", "ctrl-shift-v"
+    )
+    method := IniRead(A_ScriptDir "\modules.ini", "TerminalPaste", process, defaults.Get(process, ""))
+    switch StrLower(method) {
+        case "shift-insert": return {keys: "+{Insert}", terminal: true}
+        case "ctrl-shift-v": return {keys: "^+v", terminal: true}
+        case "ctrl-v": return {keys: "^v", terminal: true}
+        default: return {keys: "^v", terminal: false}
+    }
+}
+
+ExpandText(trigger, value, moveLeft := 0) {
     Critical("On")
+    target := WinExist("A")
+    if !target {
+        Critical("Off")
+        return
+    }
+    profile := GetPasteProfile(target)
     saved := ClipboardAll()
+    clipboardSequence := 0
     try {
-        if erase {
-            KeyWait(SubStr(trigger, StrLen(trigger), 1))
-            Sleep(50)
-            SetKeyDelay(15, 10)
-            SendEvent("{Backspace " StrLen(trigger) "}")
-        }
+        KeyWait(SubStr(trigger, StrLen(trigger), 1))
+        Sleep(profile.terminal ? 100 : 50)
+        if !WinActive("ahk_id " target)
+            return
         A_Clipboard := value
+        clipboardSequence := DllCall("GetClipboardSequenceNumber", "UInt")
         if !ClipWait(1)
             return
-        SendInput("^v")
-        Sleep(200)
-        if moveLeft
+        if !WinActive("ahk_id " target)
+            return
+        SetKeyDelay(profile.terminal ? 35 : 15, profile.terminal ? 15 : 10)
+        SendEvent("{Backspace " StrLen(trigger) "}")
+        if profile.terminal {
+            ; Remote shells may process backspaces after the local window does.
+            Sleep(350)
+            if !WinActive("ahk_id " target)
+                return
+            SendEvent(profile.keys)
+            Sleep(1000)
+        } else {
+            if !WinActive("ahk_id " target)
+                return
+            SendInput(profile.keys)
+            Sleep(200)
+        }
+        if (moveLeft && WinActive("ahk_id " target))
             SendInput("{Left " moveLeft "}")
         Sleep(80)
     } finally {
-        A_Clipboard := saved
+        ; Leave a clipboard change made by the user or another app intact.
+        if (clipboardSequence && DllCall("GetClipboardSequenceNumber", "UInt") = clipboardSequence)
+            A_Clipboard := saved
         Critical("Off")
     }
 }
 
+#HotIf ModuleEnabled("TextExpander")
 :*B0:;date::{
     ExpandText(";date", FormatTime(, "yyyy-MM-dd"))
 }
@@ -75,3 +121,4 @@ ExpandText(trigger, value, moveLeft := 0, erase := true) {
 :*B0:;mddate::{
     ExpandText(";mddate", "## " FormatTime(, "yyyy-MM-dd"))
 }
+#HotIf

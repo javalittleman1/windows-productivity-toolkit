@@ -1,6 +1,6 @@
 # Windows Productivity Toolkit
 
-[简体中文](README.md)
+[简体中文](README.md) | [English](README.en.md)
 
 A lightweight Windows productivity toolkit built with AutoHotkey v2.
 
@@ -16,6 +16,34 @@ Double-click `main.ahk`, or run
 ```powershell
 & "C:\Program Files\AutoHotkey\v2\AutoHotkey64.exe" ".\main.ahk"
 ```
+
+## Module management
+
+Right-click the tray icon and select Module management. Check or uncheck features and select Save and reload. Preferences are stored in `modules.ini` beside the script. All features are enabled by default. Shared helpers always load.
+
+Text expansion chooses a paste shortcut by the active process. Xshell, Git Bash through mintty, and PuTTY use `Shift + Insert`. Windows Terminal and SecureCRT use `Ctrl + Shift + V`. Other applications default to `Ctrl + V`. Terminal mode adds time for backspaces and paste to be processed.
+
+To override a customized shortcut, add a local section to `modules.ini`, for example
+
+```ini
+[TerminalPaste]
+mintty.exe=shift-insert
+MobaXterm.exe=shift-insert
+```
+
+Supported values are `shift-insert`, `ctrl-shift-v`, and `ctrl-v`. Reload after editing. Integrated terminals such as VS Code share a process with the editor, so a process override affects the entire app. Windows Terminal shortcuts can also be customized in its settings.
+
+The interface follows the Windows system language by default. Select Simplified Chinese or English in Module management and save to override it.
+
+## Screenshots
+
+### Toolkit overview
+
+![English toolkit overview](docs/images/about-en.jpg)
+
+### Module management
+
+![English module management](docs/images/modules-en.jpg)
 
 ## Shortcuts
 

@@ -32,10 +32,11 @@ GetPathInfo() {
     return items
 }
 
+#HotIf ModuleEnabled("PathHelper")
 ^!c:: {
     paths := GetPathInfo()
     if (paths.Length = 0) {
-        ToolTip("无法获取文件路径")
+        ToolTip(T("无法获取文件路径", "Could not retrieve paths"))
         SetTimer(() => ToolTip(), -1500)
         return
     }
@@ -46,7 +47,6 @@ GetPathInfo() {
 
     CopyToClipboard(RTrim(result, "`r`n"))
 }
-
 ^!f:: {
     paths := GetPathInfo()
     if (paths.Length = 0)
@@ -60,7 +60,6 @@ GetPathInfo() {
 
     CopyToClipboard(RTrim(result, "`r`n"))
 }
-
 ^!p:: {
     paths := GetPathInfo()
     if (paths.Length = 0)
@@ -78,3 +77,4 @@ GetPathInfo() {
 
     CopyToClipboard(RTrim(result, "`r`n"))
 }
+#HotIf

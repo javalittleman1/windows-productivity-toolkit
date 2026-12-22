@@ -11,7 +11,8 @@
 global LastExplorerPath := ""
 
 ; 每 300ms 检查一次当前活动窗口
-SetTimer TrackExplorer, 300
+if ModuleEnabled("ExplorerQuickSwitch")
+    SetTimer TrackExplorer, 300
 
 
 ; ------------------------------------------
@@ -50,19 +51,19 @@ TrackExplorer() {
 ; ------------------------------------------
 ; 文件选择窗口中按 Ctrl + G
 ; ------------------------------------------
-#HotIf WinActive("ahk_class #32770")
+#HotIf ModuleEnabled("ExplorerQuickSwitch") && WinActive("ahk_class #32770")
 
 ^g:: {
     global LastExplorerPath
 
     if (LastExplorerPath = "") {
-        ToolTip("尚未记录资源管理器目录")
+        ToolTip(T("尚未记录资源管理器目录", "No Explorer directory recorded"))
         SetTimer () => ToolTip(), -1500
         return
     }
 
     if !DirExist(LastExplorerPath) {
-        ToolTip("目录不存在：" LastExplorerPath)
+        ToolTip(T("目录不存在：", "Directory not found: ") LastExplorerPath)
         SetTimer () => ToolTip(), -2000
         return
     }

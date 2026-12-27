@@ -19,6 +19,8 @@ Double-click `main.ahk`, or run
 & "C:\Program Files\AutoHotkey\v2\AutoHotkey64.exe" ".\main.ahk"
 ```
 
+Right-click the tray icon and check Start when signing in to Windows to enable startup. Unchecking removes the toolkit shortcut from the current user's Startup folder. If you move the script directory, turn the option off and on again to update the shortcut.
+
 ## Module management
 
 Right-click the tray icon and select Module management. Check or uncheck features and select Save and reload. Preferences are stored in `modules.ini` beside the script. All features are enabled by default. Shared helpers always load.

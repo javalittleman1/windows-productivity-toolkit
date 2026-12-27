@@ -7,6 +7,7 @@
 #Include modules\Common.ahk
 #Include modules\Localization.ahk
 #Include modules\ModuleManager.ahk
+#Include modules\Startup.ahk
 #Include modules\WindowManager.ahk
 #Include modules\TerminalLauncher.ahk
 #Include modules\TextExpander.ahk
@@ -23,6 +24,8 @@ hintMenuLabel := ExpansionHintMenuLabel()
 A_TrayMenu.Add(hintMenuLabel, ToggleExpansionHints)
 if ModuleEnabled("ExpansionHints")
     A_TrayMenu.Check(hintMenuLabel)
+A_TrayMenu.Add(StartupMenuLabel(), ToggleToolkitStartup)
+RefreshStartupMenu()
 A_TrayMenu.Add()
 A_TrayMenu.Add(T("重新加载", "Reload"), (*) => Reload())
 A_TrayMenu.Add(T("退出", "Exit"), (*) => ExitApp())

@@ -74,6 +74,22 @@ Copy shortcuts use the current Explorer directory when nothing is selected. Mult
 
 Everything integration sends its Copy Full Path shortcut `Ctrl + Shift + C` and restores the previous clipboard. Keep this shortcut at its default and use it in the results list. If you changed it, update `SelectionOpener.ahk` accordingly.
 
+## Window text transfer
+
+Use Window text transfer in the tray menu to inspect or clear bindings and change options. The module can be disabled in Module management. Bindings last for the current session.
+
+| Shortcut | Action |
+|---|---|
+| Ctrl + Alt + 1 | Bind the active source window |
+| Ctrl + Alt + 2 | Bind the active target window and focused control |
+| Ctrl + Alt + 3 | Transfer the active window's selected text, or read the bound source |
+| Ctrl + Alt + 4 | Transfer text from the source control under the pointer |
+| Ctrl + Alt + 0 | Clear bindings |
+
+Click the target input field before binding it. By default, text is pasted at the end. The tray menu also offers replacement, preview, and persistent markers. Blue marks the source and green marks the target. Markers briefly appear by default. The previous clipboard is restored unless the user copies something new during transfer.
+
+The reader uses standard edit controls and Windows UI Automation. If text is unavailable, select a screen region for Windows OCR when prompted. OCR requires the corresponding Windows language support. Some applications, terminals, and elevated windows may not support reading or pasting. The reader requires Windows PowerShell to allow local scripts.
+
 ## Text expansion
 
 Typing a semicolon shows floating hints. Continue typing to filter triggers and preview their expansions. Use the arrow keys to select, Enter to insert, and Esc to dismiss. Press `Ctrl + Alt + Space` to open the searchable guide and insert into the previously active window. Automatic hints are disabled in recognized terminals. The guide remains available there.
@@ -101,6 +117,7 @@ Toggle Enable text expansion hints immediately from the tray menu, or disable it
 - `modules/WindowManager.ahk` — window always-on-top toggle
 - `modules/TerminalLauncher.ahk` — PowerShell launcher
 - `modules/TextExpander.ahk` — text expansion
+- `modules/WindowTransfer.ahk` and `modules/WindowTextReader.ps1` — window text binding, reading, and transfer
 - `modules/PathHelper.ahk` — path copying
 - `modules/ExplorerQuickSwitch.ahk` — records the active Explorer directory every 300 ms for dialog navigation
 - `modules/SelectionOpener.ahk` — retrieves Everything selections and opens selected items or their parent directories

@@ -99,8 +99,6 @@ ExpandText(trigger, value, moveLeft := 0) {
     }
 }
 
-OnExit(RestoreExpansionClipboard)
-
 ; Shared by hotstrings and the search guide. Dynamic entries are evaluated on use.
 ExpansionCatalog() {
     static entries := Map(

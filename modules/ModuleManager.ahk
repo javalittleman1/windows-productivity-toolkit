@@ -5,6 +5,7 @@ ModuleDefinitions() {
         "TerminalLauncher", T("打开 PowerShell", "Open PowerShell"),
         "TextExpander", T("文本展开", "Text expansion"),
         "ExpansionHints", T("文本展开提示", "Text expansion hints"),
+        "WindowTransfer", T("窗口文字传送", "Window text transfer"),
         "PathHelper", T("复制文件路径", "Copy paths"),
         "SelectionOpener", T("打开选中项目", "Open selection"),
         "ExplorerQuickSwitch", T("文件对话框快速切换", "File dialog quick switch")

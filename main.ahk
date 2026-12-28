@@ -3,19 +3,8 @@
 
 ; Windows Productivity Toolkit
 ; AutoHotkey v2 - modular launcher
-
-#Include modules\Common.ahk
-#Include modules\Localization.ahk
-#Include modules\ModuleManager.ahk
-#Include modules\Startup.ahk
-#Include modules\WindowManager.ahk
-#Include modules\TerminalLauncher.ahk
-#Include modules\TextExpander.ahk
-#Include modules\ExpansionHints.ahk
-#Include modules\PathHelper.ahk
-#Include modules\SelectionOpener.ahk
-#Include modules\ExplorerQuickSwitch.ahk
-
+OnExit(RestoreExpansionClipboard)
+InitExplorerQuickSwitch()
 TraySetIcon(A_ScriptDir "\assets\toolkit.ico")
 A_TrayMenu.Delete()
 A_TrayMenu.Add(T("生产力工具箱", "Productivity Toolkit"), (*) => ShowAbout())
@@ -26,6 +15,8 @@ if ModuleEnabled("ExpansionHints")
     A_TrayMenu.Check(hintMenuLabel)
 A_TrayMenu.Add(StartupMenuLabel(), ToggleToolkitStartup)
 RefreshStartupMenu()
+if ModuleEnabled("WindowTransfer")
+    InitTransferMenu()
 A_TrayMenu.Add()
 A_TrayMenu.Add(T("重新加载", "Reload"), (*) => Reload())
 A_TrayMenu.Add(T("退出", "Exit"), (*) => ExitApp())
@@ -40,6 +31,7 @@ ShowAbout() {
         . "Ctrl + G   快速切换目录`n"
         . "`n文本展开：输入分号和缩写，例如 " Chr(59) "date"
         . "`nCtrl + Alt + Space   搜索文本展开"
+        . "`nCtrl + Alt + 1/2/3/4/0   绑定、传送窗口文字和解绑"
     english := "Ctrl + Alt + Shift + A   Toggle always on top`n"
         . "Ctrl + Alt + T   Open PowerShell in Explorer directory`n"
         . "Ctrl + Alt + C/F/P   Copy path/name/parent directory`n"
@@ -47,8 +39,24 @@ ShowAbout() {
         . "Ctrl + G   Switch file dialog directory`n"
         . "`nText expansion example: " Chr(59) "date"
         . "`nCtrl + Alt + Space   Search text expansions"
+        . "`nCtrl + Alt + 1/2/3/4/0   Bind, transfer text, or clear bindings"
     MsgBox("Windows Productivity Toolkit`nAutoHotkey v2`n`n" . T(chinese, english),
         T("生产力工具箱", "Productivity Toolkit"))
 }
 
 TrayTip(T("生产力工具箱已启动", "Productivity Toolkit started"), "AutoHotkey v2")
+return
+
+; Keep module hotkeys after the launcher initialization.
+#Include modules\Common.ahk
+#Include modules\Localization.ahk
+#Include modules\ModuleManager.ahk
+#Include modules\Startup.ahk
+#Include modules\WindowManager.ahk
+#Include modules\TerminalLauncher.ahk
+#Include modules\TextExpander.ahk
+#Include modules\ExpansionHints.ahk
+#Include modules\WindowTransfer.ahk
+#Include modules\PathHelper.ahk
+#Include modules\SelectionOpener.ahk
+#Include modules\ExplorerQuickSwitch.ahk

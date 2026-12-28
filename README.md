@@ -74,6 +74,22 @@ MobaXterm.exe=shift-insert
 
 Everything 集成通过发送其“复制完整路径”快捷键 `Ctrl + Shift + C` 获取选中项，并恢复原剪贴板。请保持该快捷键的默认设置，在结果列表中操作。修改过快捷键的用户需同步调整 `SelectionOpener.ahk`。
 
+## 窗口文字传送
+
+右键托盘菜单中的「窗口文字传送」可查看绑定、解绑及设置，也可在模块管理中关闭。绑定只在本次运行期间有效。
+
+| 快捷键 | 操作 |
+|---|---|
+| Ctrl + Alt + 1 | 绑定活动源窗口 |
+| Ctrl + Alt + 2 | 绑定活动目标窗口及当前焦点控件 |
+| Ctrl + Alt + 3 | 优先传送活动窗口选中的文字；没有选中时读取绑定的源窗口 |
+| Ctrl + Alt + 4 | 传送鼠标指向的源控件文字 |
+| Ctrl + Alt + 0 | 清除绑定 |
+
+先点击目标输入框，再绑定目标。默认将光标移到目标末尾并粘贴。菜单中可启用替换、传送前预览或持续显示边框。蓝色表示源窗口，绿色表示目标窗口，默认仅短暂显示。传送后恢复原剪贴板，期间用户复制的新内容会保留。
+
+读取优先使用标准编辑控件和 Windows UI Automation。软件未提供可读取文字时，可按提示拖选屏幕区域进行 Windows OCR。OCR 需要系统已安装对应语言的识别支持。部分应用、终端和以管理员身份运行的窗口可能无法读取或粘贴。文字读取助手需要 Windows PowerShell 允许运行本地脚本。
+
 ## 文本展开
 
 输入分号会显示浮动提示，继续输入可筛选缩写和预览展开内容。使用上下方向键选择，按 Enter 插入，Esc 关闭提示。按 `Ctrl + Alt + Space` 可打开速查窗口，搜索缩写或内容，选择后插入到原活动窗口。已识别的终端默认不显示自动提示，仍可使用速查窗口。
@@ -101,6 +117,7 @@ Everything 集成通过发送其“复制完整路径”快捷键 `Ctrl + Shift 
 - `modules/WindowManager.ahk`：窗口置顶
 - `modules/TerminalLauncher.ahk`：打开 PowerShell
 - `modules/TextExpander.ahk`：文本展开
+- `modules/WindowTransfer.ahk` 和 `modules/WindowTextReader.ps1`：窗口文字绑定、读取及传送
 - `modules/PathHelper.ahk`：文件路径操作
 - `modules/ExplorerQuickSwitch.ahk`：每 300 毫秒检查活动资源管理器，记录有效目录，供文件选择对话框快速跳转使用
 - `modules/SelectionOpener.ahk`：获取 Everything 选中路径并打开选中项目或父目录

@@ -33,4 +33,6 @@ if not catalog or catalog != triggers or triggers != calls:
     raise SystemExit("Expansion catalog and hotstring declarations must match.")
 if "modules\\ExpansionHints.ahk" not in main:
     raise SystemExit("Missing expansion hints module.")
+if "modules\\WindowTransfer.ahk" not in main or not (root / "modules" / "WindowTextReader.ps1").is_file():
+    raise SystemExit("Missing window text transfer module or reader.")
 print("Project files, README images, and expansion settings are valid.")

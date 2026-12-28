@@ -8,11 +8,12 @@
 ; 快捷键：Ctrl + G（仅在文件选择窗口中生效）
 ; ==========================================
 
-global LastExplorerPath := ""
-
-; 每 300ms 检查一次当前活动窗口
-if ModuleEnabled("ExplorerQuickSwitch")
-    SetTimer TrackExplorer, 300
+InitExplorerQuickSwitch() {
+    global LastExplorerPath := ""
+    ; 每 300ms 检查一次当前活动窗口
+    if ModuleEnabled("ExplorerQuickSwitch")
+        SetTimer TrackExplorer, 300
+}
 
 
 ; ------------------------------------------

@@ -46,6 +46,13 @@ RunTransferTest() {
     Sleep(250)
     if (ControlGetText(destination.Hwnd) != "Toolkit")
         throw Error("Destination text mismatch")
+    WindowTransferState().enter := true
+    SendTransferText(" next", source.Hwnd)
+    Sleep(250)
+    result := ControlGetText(destination.Hwnd)
+    if (result != "Toolkit next" Chr(13) Chr(10))
+        throw Error("Enter after transfer mismatch: " StrLen(result))
+    WindowTransferState().enter := false
     ClearTransferBindings()
     source.Destroy()
     target.Destroy()

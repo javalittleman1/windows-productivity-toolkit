@@ -86,7 +86,7 @@ Use Window text transfer in the tray menu to inspect or clear bindings and chang
 | Ctrl + Alt + 4 | Transfer text from the source control under the pointer |
 | Ctrl + Alt + 0 | Clear bindings |
 
-Click the target input field before binding it. By default, text is pasted at the end. The tray menu also offers replacement, preview, and persistent markers. Blue marks the source and green marks the target. Markers briefly appear by default. The previous clipboard is restored unless the user copies something new during transfer.
+Click the target input field before binding it. By default, text is pasted at the end. The tray menu also offers replacement, preview, persistent markers, and Press Enter after transfer. Enter is off by default. In a terminal, enabling it may immediately run a command. Blue marks the source and green marks the target. Markers briefly appear by default. The previous clipboard is restored unless the user copies something new during transfer.
 
 The reader uses standard edit controls and Windows UI Automation. If text is unavailable, select a screen region for Windows OCR when prompted. OCR requires the corresponding Windows language support. Some applications, terminals, and elevated windows may not support reading or pasting. The reader requires Windows PowerShell to allow local scripts.
 

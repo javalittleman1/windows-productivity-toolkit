@@ -6,6 +6,7 @@ WindowTransferState() {
         persistent: IniRead(A_ScriptDir "\modules.ini", "WindowTransfer", "ShowMarkers", "0") = "1",
         replace: IniRead(A_ScriptDir "\modules.ini", "WindowTransfer", "Replace", "0") = "1",
         preview: IniRead(A_ScriptDir "\modules.ini", "WindowTransfer", "Preview", "0") = "1",
+        enter: IniRead(A_ScriptDir "\modules.ini", "WindowTransfer", "PressEnter", "0") = "1",
         busy: false
     }
     return state
@@ -193,6 +194,7 @@ SendTransferText(text, source := 0) {
     profile := GetPasteProfile(state.target)
     saved := ClipboardAll()
     sequence := 0
+    enterSkipped := false
     try {
         A_Clipboard := text
         if !ClipWait(1)
@@ -206,12 +208,29 @@ SendTransferText(text, source := 0) {
             SendEvent("^{End}")
         SendEvent(profile.keys)
         Sleep(profile.terminal ? 1800 : 600)
+        if state.enter {
+            sameFocus := WinActive("ahk_id " state.target) != 0
+            if (sameFocus && state.targetControl) {
+                try {
+                    focused := ControlGetFocus("ahk_id " state.target)
+                    sameFocus := focused != "" && ControlGetHwnd(focused, "ahk_id " state.target) = state.targetControl
+                } catch {
+                    sameFocus := false
+                }
+            }
+            if sameFocus
+                SendEvent("{Enter}")
+            else
+                enterSkipped := true
+        }
     } finally {
         if (sequence && DllCall("GetClipboardSequenceNumber", "UInt") = sequence)
             A_Clipboard := saved
     }
     FlashTransferMarkers(source)
-    TransferNotice(T("文字已传送", "Text transferred"))
+    TransferNotice(enterSkipped
+        ? T("文字已传送，目标焦点已变化，已跳过回车", "Text transferred. Enter skipped because focus changed.")
+        : T("文字已传送", "Text transferred"))
     return true
 }
 
@@ -384,13 +403,15 @@ TransferOptionLabel(option) {
         case "persistent": return T("持续显示窗口标记", "Always show window markers")
         case "replace": return T("替换目标内容", "Replace target content")
         case "preview": return T("传送前预览", "Preview before transfer")
+        case "enter": return T("传送后按回车", "Press Enter after transfer")
     }
 }
 
 ToggleTransferOption(option, *) {
     state := WindowTransferState()
     value := !state.%option%
-    key := option = "persistent" ? "ShowMarkers" : option = "replace" ? "Replace" : "Preview"
+    keys := Map("persistent", "ShowMarkers", "replace", "Replace", "preview", "Preview", "enter", "PressEnter")
+    key := keys[option]
     try
         IniWrite(value ? 1 : 0, A_ScriptDir "\modules.ini", "WindowTransfer", key)
     catch as err {
@@ -427,7 +448,7 @@ InitTransferMenu() {
     transferMenu.Add(T("查看窗口绑定", "Show bindings"), ShowTransferBindings)
     transferMenu.Add(T("取消绑定", "Clear bindings"), ClearTransferBindings)
     transferMenu.Add()
-    for option in ["persistent", "replace", "preview"] {
+    for option in ["persistent", "replace", "preview", "enter"] {
         transferMenu.Add(TransferOptionLabel(option), ToggleTransferOption.Bind(option))
         if WindowTransferState().%option%
             transferMenu.Check(TransferOptionLabel(option))
